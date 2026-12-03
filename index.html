@@ -1086,6 +1086,16 @@ function goPage(pg,btn){
   else if(pg==='weeklycreative')renderWeeklyCreativePage();
 }
 
+const CREATIVE_COUNTS_BY_MONTH={
+  '2026-11':{Sarah:71,Phoebe:74,Donnie:24,Seoyoon:12,Lia:6},
+  '2026-12':{Sarah:25,Phoebe:17,Donnie:11,Seoyoon:14,Lia:11}
+};
+function creatorDisplayName(person){
+  if(dateMode!=='monthly')return person;
+  const count=CREATIVE_COUNTS_BY_MONTH[curMonth]?.[person];
+  return Number.isFinite(count)?person+' ('+count+'개)':person;
+}
+
 function renderPCards(){
   const ps=D().ps||[];
   const sorted={
@@ -1106,7 +1116,7 @@ function renderPCards(){
     const vp=tc>0?Math.round((vdo?.clicks||0)/tc*100):0;
     return '<div class="pcard">'+
       '<div class="ph"><div class="av" style="background:'+CB[p.person]+';color:'+CT[p.person]+'">'+p.person[0]+'</div>'+
-      '<div><div class="pname">'+p.person+'</div><div class="prank">Rank #'+rank+' by '+rl[cM]+'</div></div></div>'+
+      '<div><div class="pname">'+creatorDisplayName(p.person)+'</div><div class="prank">Rank #'+rank+' by '+rl[cM]+'</div></div></div>'+
       '<div class="srow">'+
       '<div class="st"><div class="stl">Clicks</div><div class="stv">'+f(p.clicks)+'</div></div>'+
       '<div class="st"><div class="stl">CTR</div><div class="stv">'+fd(p.ctr)+'%</div></div>'+
